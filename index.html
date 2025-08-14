@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamic Product Filter</title>
+<style>
+  /* Animated Gradient Background */
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+  }
+
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  h1 {
+    text-align: center;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    font-size: 2.5em;
+    margin-bottom: 15px;
+  }
+
+  .filter-container {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+
+  select {
+    padding: 10px 15px;
+    font-size: 16px;
+    border-radius: 30px;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  select:hover {
+    transform: scale(1.05);
+  }
+
+  .product-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .product {
+    width: 220px;
+    text-align: center;
+    padding: 15px;
+    border-radius: 15px;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s, opacity 0.3s;
+    animation: fadeIn 0.5s ease forwards;
+  }
+
+  .product img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  .product h3 {
+    margin: 10px 0 5px;
+    font-size: 18px;
+  }
+
+  .product p {
+    font-size: 14px;
+    opacity: 0.9;
+  }
+
+  /* Category Colors */
+  .shoes { background: linear-gradient(135deg, #ff9966, #ff5e62); }
+  .shirts { background: linear-gradient(135deg, #36d1dc, #5b86e5); }
+  .gadgets { background: linear-gradient(135deg, #a18cd1, #fbc2eb); }
+
+  .product:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<h1>Dynamic Product Filter</h1>
+
+<div class="filter-container">
+  <label for="category" style="color:white; font-weight:bold;">Filter by Category: </label>
+  <select id="category">
+    <option value="all">All</option>
+    <option value="shoes">Shoes</option>
+    <option value="shirts">Shirts</option>
+    <option value="gadgets">Gadgets</option>
+  </select>
+</div>
+
+<div class="product-list" id="productList">
+  <div class="product shoes" data-category="shoes">
+    <img src="https://via.placeholder.com/200x150?text=Shoes+1" alt="Shoes 1">
+    <h3>Running Shoes</h3>
+    <p>Category: Shoes</p>
+  </div>
+  <div class="product shoes" data-category="shoes">
+    <img src="https://via.placeholder.com/200x150?text=Shoes+2" alt="Shoes 2">
+    <h3>Casual Sneakers</h3>
+    <p>Category: Shoes</p>
+  </div>
+  <div class="product shirts" data-category="shirts">
+    <img src="https://via.placeholder.com/200x150?text=Shirt+1" alt="Shirt 1">
+    <h3>Formal Shirt</h3>
+    <p>Category: Shirts</p>
+  </div>
+  <div class="product shirts" data-category="shirts">
+    <img src="https://via.placeholder.com/200x150?text=Shirt+2" alt="Shirt 2">
+    <h3>Casual T-Shirt</h3>
+    <p>Category: Shirts</p>
+  </div>
+  <div class="product gadgets" data-category="gadgets">
+    <img src="https://via.placeholder.com/200x150?text=Gadget+1" alt="Gadget 1">
+    <h3>Smart Watch</h3>
+    <p>Category: Gadgets</p>
+  </div>
+  <div class="product gadgets" data-category="gadgets">
+    <img src="https://via.placeholder.com/200x150?text=Gadget+2" alt="Gadget 2">
+    <h3>Bluetooth Earbuds</h3>
+    <p>Category: Gadgets</p>
+  </div>
+</div>
+
+<script>
+  const categorySelect = document.getElementById('category');
+  const products = document.querySelectorAll('.product');
+
+  categorySelect.addEventListener('change', function() {
+    const selectedCategory = this.value;
+
+    products.forEach(product => {
+      const productCategory = product.getAttribute('data-category');
+
+      if (selectedCategory === 'all' || selectedCategory === productCategory) {
+        product.style.display = 'block';
+        product.style.opacity = '1';
+      } else {
+        product.style.display = 'none';
+        product.style.opacity = '0';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
